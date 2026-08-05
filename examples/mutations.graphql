@@ -1,0 +1,85 @@
+# Create a user
+mutation UserCreate {
+  userCreate(
+    record: {
+      name: "Alice Owner"
+      email: "alice@example.com"
+    }
+  ) {
+    recordId
+    record {
+      _id
+      name
+      email
+    }
+  }
+}
+
+# Create a car (replace OWNER_ID with a real User _id)
+mutation CarCreate {
+  carCreate(
+    record: {
+      brand: "Toyota"
+      model: "Corolla"
+      year: 2022
+      owner: "OWNER_ID"
+    }
+  ) {
+    recordId
+    record {
+      _id
+      brand
+      model
+      year
+      owner {
+        name
+        email
+      }
+    }
+  }
+}
+
+# Create a rental (replace USER_ID and CAR_ID)
+# Publishes rentalCreated to subscribers
+mutation RentalCreate {
+  rentalCreate(
+    record: {
+      from: "2026-08-10T10:00:00.000Z"
+      to: "2026-08-15T10:00:00.000Z"
+      user: "USER_ID"
+      car: "CAR_ID"
+    }
+  ) {
+    recordId
+    record {
+      _id
+      from
+      to
+      user {
+        name
+        cars {
+          brand
+        }
+      }
+      car {
+        brand
+        model
+        owner {
+          name
+        }
+      }
+    }
+  }
+}
+
+# Delete a rental (replace RENTAL_ID)
+mutation RentalDelete {
+  rentalDelete(_id: "RENTAL_ID") {
+    recordId
+    record {
+      _id
+      from
+      to
+    }
+  }
+}

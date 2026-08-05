@@ -1,0 +1,75 @@
+# Code-first: приклади операцій
+# Input-імена відрізняються від compose (UserCreateInput замість CreateOneUserInput)
+
+query Users {
+  users {
+    _id
+    name
+    email
+    cars {
+      brand
+      model
+      owner { name }
+    }
+  }
+}
+
+mutation UserCreate {
+  userCreate(record: { name: "Bob", email: "bob@example.com" }) {
+    recordId
+    record { _id name email }
+  }
+}
+
+mutation CarCreate {
+  carCreate(
+    record: {
+      brand: "BMW"
+      model: "X5"
+      year: 2021
+      owner: "USER_ID"
+    }
+  ) {
+    recordId
+    record {
+      brand
+      owner { name }
+    }
+  }
+}
+
+mutation RentalCreate {
+  rentalCreate(
+    record: {
+      from: "2026-08-10T10:00:00.000Z"
+      to: "2026-08-15T10:00:00.000Z"
+      user: "USER_ID"
+      car: "CAR_ID"
+    }
+  ) {
+    recordId
+    record {
+      from
+      to
+      user { name cars { brand } }
+      car { brand owner { name } }
+    }
+  }
+}
+
+mutation RentalDelete {
+  rentalDelete(_id: "RENTAL_ID") {
+    recordId
+    record { _id }
+  }
+}
+
+subscription RentalCreated {
+  rentalCreated {
+    _id
+    from
+    to
+    user { name email }
+    car { brand model owner { name } }
+  }
+}

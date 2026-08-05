@@ -1,0 +1,84 @@
+# Query: all users (with nested cars → rentals → user)
+query Users {
+  users {
+    _id
+    name
+    email
+    cars {
+      _id
+      brand
+      model
+      year
+      rentals {
+        _id
+        from
+        to
+        user {
+          name
+          email
+        }
+      }
+    }
+    rentals {
+      _id
+      from
+      to
+      car {
+        brand
+        model
+        owner {
+          name
+        }
+      }
+    }
+  }
+}
+
+# Query: all cars
+query Cars {
+  cars {
+    _id
+    brand
+    model
+    year
+    owner {
+      _id
+      name
+      email
+    }
+    rentals {
+      from
+      to
+      user {
+        name
+      }
+    }
+  }
+}
+
+# Query: all rentals
+query Rentals {
+  rentals {
+    _id
+    from
+    to
+    user {
+      _id
+      name
+      email
+      cars {
+        brand
+        model
+      }
+    }
+    car {
+      _id
+      brand
+      model
+      year
+      owner {
+        name
+      }
+    }
+  }
+}

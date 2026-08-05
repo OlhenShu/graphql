@@ -1,0 +1,34 @@
+# Subscribe to new rentals (nested drilling works in the payload)
+subscription RentalCreated {
+  rentalCreated {
+    _id
+    from
+    to
+    user {
+      _id
+      name
+      email
+      cars {
+        brand
+        model
+        owner {
+          name
+        }
+      }
+    }
+    car {
+      _id
+      brand
+      model
+      year
+      owner {
+        name
+        email
+      }
+      rentals {
+        from
+        to
+      }
+    }
+  }
+}
